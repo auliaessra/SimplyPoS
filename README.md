@@ -43,7 +43,7 @@ The system supports **multi-language** (Indonesian & English), **multi-branch op
 ## 🚀 Live Demo & Access
 
 ### 🌐 Demo URL
-https://demo.essra.net
+https://simply-pos.essra.net
 
 
 > **Note**: The demo is hosted on a staging server with sample data. It resets every 24 hours.
@@ -76,10 +76,10 @@ All demo accounts use the **same password** for convenience:
 
 ### 🔗 Quick Access Links
 
-- **Login Page**: https://demo.essra.net/login
-- **Dashboard**: https://demo.essra.net/web/dashboard
-- **POS Interface**: https://demo.essra.net/web/sales/pos
-- **API Docs (Swagger)**: https://demo.essra.net/swagger-ui.html
+- **Login Page**: https://simply-pos.essra.net/login
+- **Dashboard**: https://simply-pos.essra.net/web/dashboard
+- **POS Interface**: https://simply-pos.essra.net/web/sales/pos
+- **API Docs (Swagger)**: https://simply-pos.essra.net/swagger-ui.html
 
 ---
 
