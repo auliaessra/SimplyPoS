@@ -109,10 +109,3 @@ INSERT INTO chart_of_accounts (account_code, account_name, account_type) VALUES
 ('5103', 'Beban Listrik & Air', 'EXPENSE'),
 ('5104', 'Beban Sewa', 'EXPENSE')
 ON CONFLICT (account_code) DO NOTHING;
-
--- Seeder Item contoh
-INSERT INTO items (code, name, unit, description) VALUES
-('ITM-001', 'Parfum Mawar Premium', 'ML', 'Parfum wangi mawar kualitas premium'),
-('ITM-002', 'Parfum Melati Elegance', 'ML', 'Parfum wangi melati elegan'),
-('ITM-003', 'Parfum Sandalwood Classic', 'ML', 'Parfum kayu cendana klasik')
-ON CONFLICT (code) DO NOTHING;

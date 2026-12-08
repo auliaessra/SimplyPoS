@@ -24,11 +24,6 @@ public class DashboardWebController {
         return "redirect:/web/dashboard";
     }
 
-    @GetMapping("/")
-    public String redirect2() {
-        return "redirect:/web/dashboard";
-    }
-
     @GetMapping("/web")
     public String redirectWeb() {
         return "redirect:/web/dashboard";
