@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRD — Simply PoS 1.0</title>
+    <style>
+        :root {
+            --primary: #0078D4;
+            --primary-dark: #005a9e;
+            --text: #1f2328;
+            --text-muted: #57606a;
+            --border: #d0d7de;
+            --bg-code: #f6f8fa;
+            --bg-table-head: #0078D4;
+            --bg-table-stripe: #f6f8fa;
+            --success: #1a7f37;
+            --warning: #9a6700;
+            --danger: #cf222e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            background: #ffffff;
+        }
+
+        /* ============ HEADINGS ============ */
+        h1 {
+            font-size: 2em;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            page-break-after: avoid;
+        }
+
+        h1:first-of-type {
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            color: var(--primary-dark);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-top: 36px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 1.2em;
+            color: var(--text);
+            margin-top: 28px;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 1.05em;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+
+        /* ============ COVER ============ */
+        .cover {
+            text-align: center;
+            padding: 60px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            margin-bottom: 40px;
+            page-break-after: always;
+        }
+
+        .cover h1 {
+            font-size: 2.8em;
+            border: none;
+            margin: 20px 0 10px;
+        }
+
+        .cover .subtitle {
+            font-size: 1.2em;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .cover .meta {
+            display: inline-block;
+            text-align: left;
+            margin-top: 20px;
+            padding: 20px 40px;
+            background: var(--bg-code);
+            border-radius: 6px;
+        }
+
+        .cover .meta td {
+            padding: 4px 16px;
+        }
+
+        .cover .meta td:first-child {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* ============ TOC ============ */
+        .toc {
+            background: var(--bg-code);
+            border-left: 4px solid var(--primary);
+            padding: 20px 30px;
+            margin: 30px 0;
+            border-radius: 4px;
+            page-break-after: always;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc ol ol {
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin: 4px 0;
+        }
+
+        .toc a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* ============ TABLES ============ */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0;
+            font-size: 0.92em;
+            page-break-inside: avoid;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-table-head);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background: var(--bg-table-stripe);
+        }
+
+        table code {
+            background: transparent;
+        }
+
+        /* ============ CODE ============ */
+        code {
+            background: var(--bg-code);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.88em;
+            color: var(--danger);
+        }
+
+        pre {
+            background: var(--bg-code);
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary);
+            page-break-inside: avoid;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: var(--text);
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        /* ============ CALLOUTS ============ */
+        blockquote {
+            border-left: 4px solid var(--primary);
+            padding: 10px 20px;
+            background: var(--bg-code);
+            margin: 16px 0;
+            color: var(--text-muted);
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .callout {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+            page-break-inside: avoid;
+        }
+
+        .callout-info {
+            background: #ddf4ff;
+            border-left: 4px solid var(--primary);
+        }
+
+        .callout-warning {
+            background: #fff8c5;
+            border-left: 4px solid var(--warning);
+        }
+
+        .callout-danger {
+            background: #ffebe9;
+            border-left: 4px solid var(--danger);
+        }
+
+        .callout-success {
+            background: #dafbe1;
+            border-left: 4px solid var(--success);
+        }
+
+        /* ============ BADGES ============ */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-p0 {
+            background: var(--danger);
+            color: white;
+        }
+
+        .badge-p1 {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge-p2 {
+            background: var(--text-muted);
+            color: white;
+        }
+
+        /* ============ LISTS ============ */
+        ul,
+        ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin: 4px 0;
+        }
+
+        /* ============ HR ============ */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 30px 0;
+        }
+
+        /* ============ PRINT ============ */
+        @media print {
+            body {
+                font-size: 10pt;
+                padding: 0;
+                max-width: none;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4 {
+                page-break-after: avoid;
+            }
+
+            table,
+            pre,
+            blockquote,
+            .callout {
+                page-break-inside: avoid;
+            }
+
+            .cover {
+                page-break-after: always;
+            }
+
+            .toc {
+                page-break-after: always;
+            }
+
+            a {
+                color: var(--text);
+                text-decoration: none;
+            }
+
+            @page {
+                size: A4;
+                margin: 2cm;
+
+                @bottom-center {
+                    content: "Simply PoS 1.0 — PRD v1.0 — Halaman " counter(page);
+                    font-size: 8pt;
+                    color: #666;
+                }
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .cover h1 {
+                font-size: 1.8em;
+            }
+
+            table {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ COVER ============ -->
+    <div class="cover">
+        <div style="font-size: 60px;">📋</div>
+        <h1>Product Requirements Document</h1>
+        <div class="subtitle">Simply PoS 1.0 — Sistem Point of Sale &amp; Manajemen Grosir Kelontong</div>
+        <table class="meta">
+            <tr>
+                <td>Versi</td>
+                <td>1.0 (Final Draft)</td>
+            </tr>
+            <tr>
+                <td>Tanggal</td>
+                <td>8 Desember 2026</td>
+            </tr>
+            <tr>
+                <td>Status</td>
+                <td>Approved for Development</td>
+            </tr>
+            <tr>
+                <td>Target Rilis</td>
+                <td>Q1 2027</td>
+            </tr>
+            <tr>
+                <td>Klasifikasi</td>
+                <td>Internal — Confidential</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ============ TOC ============ -->
+    <div class="toc">
+        <h2>Daftar Isi</h2>
+        <ol>
+            <li><a href="#sec1">Document Control</a></li>
+            <li><a href="#sec2">Executive Summary</a></li>
+            <li><a href="#sec3">Background &amp; Problem Statement</a></li>
+            <li><a href="#sec4">Goals &amp; Objectives</a></li>
+            <li><a href="#sec5">Target Users &amp; Personas</a></li>
+            <li><a href="#sec6">Scope</a></li>
+            <li><a href="#sec7">Functional Requirements</a></li>
+            <li><a href="#sec8">Non-Functional Requirements</a></li>
+            <li><a href="#sec9">System Architecture</a></li>
+            <li><a href="#sec10">Data Model</a></li>
+            <li><a href="#sec11">User Stories</a></li>
+            <li><a href="#sec12">API Design</a></li>
+            <li><a href="#sec13">Security Requirements</a></li>
+            <li><a href="#sec14">Deployment &amp; Operations</a></li>
+            <li><a href="#sec15">Metrics &amp; KPIs</a></li>
+            <li><a href="#sec16">Risks &amp; Mitigations</a></li>
+            <li><a href="#sec17">Timeline &amp; Milestones</a></li>
+            <li><a href="#sec18">Appendix</a></li>
+        </ol>
+    </div>
+
+    <!-- ============ 1. DOCUMENT CONTROL ============ -->
+    <h1 id="sec1">1. Document Control</h1>
+
+    <h2>1.1 Informasi Dokumen</h2>
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td><b>Nama Produk</b></td>
+            <td>Simply PoS 1.0</td>
+        </tr>
+        <tr>
+            <td><b>Versi Dokumen</b></td>
+            <td>1.0 (Final Draft)</td>
+        </tr>
+        <tr>
+            <td><b>Tanggal</b></td>
+            <td>8 Desember 2026</td>
+        </tr>
+        <tr>
+            <td><b>Pemilik Produk</b></td>
+            <td>Product Manager — Simply PoS</td>
+        </tr>
+        <tr>
+            <td><b>Status</b></td>
+            <td>Approved for Development</td>
+        </tr>
+        <tr>
+            <td><b>Target Rilis</b></td>
+            <td>Q1 2027</td>
+        </tr>
+        <tr>
+            <td><b>Klasifikasi</b></td>
+            <td>Internal — Confidential</td>
+        </tr>
+    </table>
+
+    <h2>1.2 Riwayat Revisi</h2>
+    <table>
+        <tr>
+            <th>Versi</th>
+            <th>Tanggal</th>
+            <th>Penulis</th>
+            <th>Perubahan</th>
+        </tr>
+        <tr>
+            <td>0.1</td>
+            <td>2026-11-15</td>
+            <td>PM</td>
+            <td>Draft awal</td>
+        </tr>
+        <tr>
+            <td>0.5</td>
+            <td>2026-11-28</td>
+            <td>PM + Tech Lead</td>
+            <td>Tambah arsitektur &amp; data model</td>
+        </tr>
+        <tr>
+            <td>1.0</td>
+            <td>2026-12-08</td>
+            <td>PM</td>
+            <td>Finalisasi, siap development</td>
+        </tr>
+    </table>
+
+    <h2>1.3 Approver</h2>
+    <table>
+        <tr>
+            <th>Nama</th>
+            <th>Jabatan</th>
+            <th>Tanggal</th>
+            <th>Tanda Tangan</th>
+        </tr>
+        <tr>
+            <td>_____________</td>
+            <td>Product Owner</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>_____________</td>
+            <td>Tech Lead</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>_____________</td>
+            <td>QA Lead</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>_____________</td>
+            <td>Operations Manager</td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+
+    <!-- ============ 2. EXECUTIVE SUMMARY ============ -->
+    <h1 id="sec2">2. Executive Summary</h1>
+
+    <p><b>Simply PoS 1.0</b> adalah sistem Point of Sale (POS) berbasis web yang dirancang khusus untuk <b>usaha grosir
+            kelontong harian</b> di Indonesia. Sistem ini mengintegrasikan:</p>
+
+    <ul>
+        <li><b>Penjualan (POS)</b> dengan dukungan tunai, QRIS, dan kredit (AR)</li>
+        <li><b>Pembelian (AP)</b> dengan purchase order dan invoice vendor</li>
+        <li><b>Manajemen persediaan</b> per gudang/cabang dengan pelacakan pergerakan stok</li>
+        <li><b>Akuntansi double-entry</b> otomatis (General Ledger, CoA)</li>
+        <li><b>Multi-cabang</b> (multi-store) dengan isolasi data per cabang</li>
+        <li><b>Manajemen pengguna</b> berbasis peran (Super Admin, Admin, Kasir, Staff)</li>
+    </ul>
+
+    <p>Sistem dibangun dengan <b>Spring Boot 2.x + PostgreSQL + Redis + Nginx</b>, mendukung <i>load balancing</i> tanpa
+        <i>sticky session</i> melalui Spring Session di Redis, sehingga siap di-<i>scale</i> horizontal untuk jaringan
+        grosir dengan puluhan cabang.</p>
+
+    <div class="callout callout-info">
+        <b>Target utama:</b> menggantikan pencatatan manual (buku kas, nota kertas) dengan sistem digital yang
+        <b>akurat, auditabel, dan siap scale-up</b>.
+    </div>
+
+    <!-- ============ 3. BACKGROUND ============ -->
+    <h1 id="sec3">3. Background &amp; Problem Statement</h1>
+
+    <h2>3.1 Latar Belakang</h2>
+    <p>Grosir kelontong harian di Indonesia—terutama yang melayani warung, toko, dan koperasi—menghadapi tantangan
+        operasional:</p>
+    <ol>
+        <li><b>Pencatatan manual</b> menyebabkan selisih stok, piutang tak tertagih, dan laba tidak akurat.</li>
+        <li><b>Multi-cabang</b> sulit dipantau karena setiap cabang punya buku sendiri.</li>
+        <li><b>Piutang pelanggan</b> (warung langganan) sering tidak terlacak, jatuh tempo terlewat.</li>
+        <li><b>Stok opname</b> manual memakan waktu dan rawan error.</li>
+        <li><b>Tidak ada laporan real-time</b> untuk pengambilan keputusan (produk terlaris, stok kritis, aging
+            piutang).</li>
+    </ol>
+
+    <h2>3.2 Problem Statement</h2>
+    <blockquote>
+        "Pemilik grosir kelontong dengan 3–10 cabang tidak memiliki sistem terpadu untuk melacak penjualan, pembelian,
+        stok, dan piutang secara akurat dan real-time, sehingga keputusan bisnis sering diambil berdasarkan estimasi,
+        bukan data."
+    </blockquote>
+
+    <h2>3.3 Dampak Jika Tidak Diselesaikan</h2>
+    <ul>
+        <li><b>Kerugian finansial</b>: piutang tak tertagih 5–10% dari omzet tahunan</li>
+        <li><b>Kehilangan peluang</b>: stok kritis tidak terdeteksi, pelanggan beralih ke kompetitor</li>
+        <li><b>Inefisiensi</b>: 2–4 jam/hari dihabiskan untuk rekap manual</li>
+        <li><b>Tidak skalabel</b>: ekspansi cabang baru membutuhkan tambahan admin, bukan sistem</li>
+    </ul>
+
+    <!-- ============ 4. GOALS ============ -->
+    <h1 id="sec4">4. Goals &amp; Objectives</h1>
+
+    <h2>4.1 Business Goals</h2>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Goal</th>
+            <th>Metrik Keberhasilan</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>BG-1</td>
+            <td>Mengurangi selisih stok</td>
+            <td>Selisih opname vs sistem</td>
+            <td>&lt; 2%</td>
+        </tr>
+        <tr>
+            <td>BG-2</td>
+            <td>Mempercepat rekap harian</td>
+            <td>Waktu tutup buku harian</td>
+            <td>&lt; 15 menit</td>
+        </tr>
+        <tr>
+            <td>BG-3</td>
+            <td>Mengurangi piutang tak tertagih</td>
+            <td>Aging AR &gt; 60 hari</td>
+            <td>&lt; 5%</td>
+        </tr>
+        <tr>
+            <td>BG-4</td>
+            <td>Skalabilitas multi-cabang</td>
+            <td>Waktu onboarding cabang baru</td>
+            <td>&lt; 1 hari</td>
+        </tr>
+        <tr>
+            <td>BG-5</td>
+            <td>Meningkatkan akurasi laba</td>
+            <td>Selisih laba kotor vs audit</td>
+            <td>&lt; 1%</td>
+        </tr>
+    </table>
+
+    <h2>4.2 Product Goals</h2>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Goal</th>
+            <th>Deskripsi</th>
+        </tr>
+        <tr>
+            <td>PG-1</td>
+            <td>POS cepat &amp; andal</td>
+            <td>Transaksi &lt; 3 detik, tahan offline singkat</td>
+        </tr>
+        <tr>
+            <td>PG-2</td>
+            <td>Akuntansi otomatis</td>
+            <td>Setiap transaksi menghasilkan jurnal GL</td>
+        </tr>
+        <tr>
+            <td>PG-3</td>
+            <td>Multi-cabang terisolasi</td>
+            <td>Data cabang A tidak terlihat cabang B (kecuali Super Admin)</td>
+        </tr>
+        <tr>
+            <td>PG-4</td>
+            <td>Audit trail lengkap</td>
+            <td>Setiap perubahan tercatat (siapa, kapan, apa)</td>
+        </tr>
+        <tr>
+            <td>PG-5</td>
+            <td>Laporan real-time</td>
+            <td>Dashboard &amp; laporan tersedia &lt; 5 detik</td>
+        </tr>
+    </table>
+
+    <h2>4.3 Non-Goals (Out of Scope v1.0)</h2>
+    <ul>
+        <li>❌ Aplikasi mobile native (iOS/Android) — akan dipertimbangkan v2.0</li>
+        <li>❌ E-commerce / integrasi marketplace</li>
+        <li>❌ Integrasi langsung dengan mesin EDC bank</li>
+        <li>❌ Payroll / HRIS lengkap</li>
+        <li>❌ Multi-currency (hanya IDR)</li>
+        <li>❌ Multi-bahasa (hanya Bahasa Indonesia)</li>
+    </ul>
+
+    <!-- ============ 5. PERSONAS ============ -->
+    <h1 id="sec5">5. Target Users &amp; Personas</h1>
+
+    <h2>5.1 Persona 1: Super Admin (Pemilik)</h2>
+    <table>
+        <tr>
+            <th>Atribut</th>
+            <th>Detail</th>
+        </tr>
+        <tr>
+            <td><b>Nama</b></td>
+            <td>H. Ahmad Fauzi</td>
+        </tr>
+        <tr>
+            <td><b>Usia</b></td>
+            <td>45 tahun</td>
+        </tr>
+        <tr>
+            <td><b>Peran</b></td>
+            <td>Pemilik grosir dengan 5 cabang</td>
+        </tr>
+        <tr>
+            <td><b>Tujuan</b></td>
+            <td>Memantau performa semua cabang dari satu dashboard</td>
+        </tr>
+        <tr>
+            <td><b>Pain Point</b></td>
+            <td>Tidak tahu cabang mana yang untung/rugi tanpa rekap manual</td>
+        </tr>
+        <tr>
+            <td><b>Kebutuhan</b></td>
+            <td>Dashboard konsolidasi, laporan laba-rugi per cabang, manajemen user</td>
+        </tr>
+        <tr>
+            <td><b>Frekuensi pakai</b></td>
+            <td>2–3x/hari (pagi, siang, malam)</td>
+        </tr>
+    </table>
+
+    <h2>5.2 Persona 2: Admin Cabang</h2>
+    <table>
+        <tr>
+            <th>Atribut</th>
+            <th>Detail</th>
+        </tr>
+        <tr>
+            <td><b>Nama</b></td>
+            <td>Rina Marlina</td>
+        </tr>
+        <tr>
+            <td><b>Usia</b></td>
+            <td>32 tahun</td>
+        </tr>
+        <tr>
+            <td><b>Peran</b></td>
+            <td>Admin operasional cabang Depok</td>
+        </tr>
+        <tr>
+            <td><b>Tujuan</b></td>
+            <td>Memastikan stok cukup, piutang tertagih, laporan harian tepat</td>
+        </tr>
+        <tr>
+            <td><b>Pain Point</b></td>
+            <td>Stok opname manual, piutang tersebar di buku</td>
+        </tr>
+        <tr>
+            <td><b>Kebutuhan</b></td>
+            <td>Manajemen stok, purchase order, aging piutang, laporan harian</td>
+        </tr>
+        <tr>
+            <td><b>Frekuensi pakai</b></td>
+            <td>Sepanjang hari kerja</td>
+        </tr>
+    </table>
+
+    <h2>5.3 Persona 3: Kasir</h2>
+    <table>
+        <tr>
+            <th>Atribut</th>
+            <th>Detail</th>
+        </tr>
+        <tr>
+            <td><b>Nama</b></td>
+            <td>Siti Aminah</td>
+        </tr>
+        <tr>
+            <td><b>Usia</b></td>
+            <td>22 tahun</td>
+        </tr>
+        <tr>
+            <td><b>Peran</b></td>
+            <td>Kasir cabang Pusat</td>
+        </tr>
+        <tr>
+            <td><b>Tujuan</b></td>
+            <td>Melayani pelanggan cepat &amp; akurat</td>
+        </tr>
+        <tr>
+            <td><b>Pain Point</b></td>
+            <td>Kalkulator manual, salah hitung, antrean panjang</td>
+        </tr>
+        <tr>
+            <td><b>Kebutuhan</b></td>
+            <td>POS cepat, barcode scanner, cetak struk, kembalian otomatis</td>
+        </tr>
+        <tr>
+            <td><b>Frekuensi pakai</b></td>
+            <td>100+ transaksi/hari</td>
+        </tr>
+    </table>
+
+    <h2>5.4 Persona 4: Staff Gudang</h2>
+    <table>
+        <tr>
+            <th>Atribut</th>
+            <th>Detail</th>
+        </tr>
+        <tr>
+            <td><b>Nama</b></td>
+            <td>Dedi Kurniawan</td>
+        </tr>
+        <tr>
+            <td><b>Usia</b></td>
+            <td>28 tahun</td>
+        </tr>
+        <tr>
+            <td><b>Peran</b></td>
+            <td>Staff gudang cabang Tangerang</td>
+        </tr>
+        <tr>
+            <td><b>Tujuan</b></td>
+            <td>Mencatat barang masuk/keluar, opname</td>
+        </tr>
+        <tr>
+            <td><b>Pain Point</b></td>
+            <td>Stok fisik vs catatan sering selisih</td>
+        </tr>
+        <tr>
+            <td><b>Kebutuhan</b></td>
+            <td>Input penerimaan barang, penyesuaian stok, item journal</td>
+        </tr>
+        <tr>
+            <td><b>Frekuensi pakai</b></td>
+            <td>5–10x/hari</td>
+        </tr>
+    </table>
+
+    <!-- ============ 6. SCOPE ============ -->
+    <h1 id="sec6">6. Scope</h1>
+
+    <h2>6.1 In Scope (v1.0)</h2>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Modul</th>
+            <th>Deskripsi</th>
+            <th>Prioritas</th>
+        </tr>
+        <tr>
+            <td>M-01</td>
+            <td>Autentikasi &amp; Otorisasi</td>
+            <td>Login, logout, JWT, role-based access</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-02</td>
+            <td>Manajemen Store</td>
+            <td>CRUD cabang, aktif/nonaktif</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-03</td>
+            <td>Manajemen User</td>
+            <td>CRUD user, role, status</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-04</td>
+            <td>Master Item</td>
+            <td>CRUD item, satuan, konversi, barcode</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-05</td>
+            <td>Harga &amp; Stok per Store</td>
+            <td>Harga beli/jual, stok per cabang</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-06</td>
+            <td>Vendor</td>
+            <td>CRUD supplier per cabang</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-07</td>
+            <td>Customer</td>
+            <td>CRUD pelanggan per cabang</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-08</td>
+            <td>Purchase Order</td>
+            <td>Buat PO, konfirmasi, terima barang</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-09</td>
+            <td>Purchase Invoice</td>
+            <td>Input invoice vendor, posting</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-10</td>
+            <td>Vendor Payment</td>
+            <td>Pembayaran hutang (AP)</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-11</td>
+            <td>Sales Order (POS)</td>
+            <td>Transaksi penjualan, cetak struk</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-12</td>
+            <td>Customer Payment</td>
+            <td>Pembayaran piutang (AR)</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-13</td>
+            <td>Item Journal</td>
+            <td>Opname, penyesuaian stok</td>
+            <td><span class="badge badge-p1">P1</span></td>
+        </tr>
+        <tr>
+            <td>M-14</td>
+            <td>Chart of Accounts</td>
+            <td>Master CoA standar</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-15</td>
+            <td>General Ledger</td>
+            <td>Jurnal otomatis dari transaksi</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-16</td>
+            <td>Laporan</td>
+            <td>Laba-rugi, aging AR/AP, stok, penjualan</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>M-17</td>
+            <td>App Settings</td>
+            <td>Konfigurasi aplikasi (branding, logo)</td>
+            <td><span class="badge badge-p1">P1</span></td>
+        </tr>
+        <tr>
+            <td>M-18</td>
+            <td>Sequence Generator</td>
+            <td>Nomor dokumen otomatis</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+    </table>
+
+    <h2>6.2 Out of Scope (v1.0)</h2>
+    <ul>
+        <li>Mobile app native</li>
+        <li>Integrasi marketplace</li>
+        <li>EDC bank</li>
+        <li>Payroll</li>
+        <li>Multi-currency</li>
+        <li>Multi-bahasa</li>
+        <li>Loyalty program / membership</li>
+        <li>CRM lanjutan</li>
+        <li>Business intelligence / AI</li>
+    </ul>
+
+    <!-- ============ 7. FUNCTIONAL REQUIREMENTS ============ -->
+    <h1 id="sec7">7. Functional Requirements</h1>
+
+    <h2>7.1 FR-01: Autentikasi &amp; Otorisasi</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Prioritas</th>
+            <th>Acceptance Criteria</th>
+        </tr>
+        <tr>
+            <td>FR-01.1</td>
+            <td>User login dengan username &amp; password</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Password di-hash BCrypt strength ≥ 10</td>
+        </tr>
+        <tr>
+            <td>FR-01.2</td>
+            <td>Session disimpan di Redis (Spring Session)</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Session bertahan lintas instance; TTL sesuai konfigurasi</td>
+        </tr>
+        <tr>
+            <td>FR-01.3</td>
+            <td>Role-based access control</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>SUPER_ADMIN, ADMIN, CASHIER, STAFF; endpoint dilindungi</td>
+        </tr>
+        <tr>
+            <td>FR-01.4</td>
+            <td>Super Admin bisa akses semua store</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>store_id = NULL → akses penuh</td>
+        </tr>
+        <tr>
+            <td>FR-01.5</td>
+            <td>Admin hanya akses store-nya</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>store_id di session dipaksa cocok</td>
+        </tr>
+        <tr>
+            <td>FR-01.6</td>
+            <td>Logout menghapus session Redis</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Session key terhapus dari Redis</td>
+        </tr>
+        <tr>
+            <td>FR-01.7</td>
+            <td>Login mencatat last_login_at &amp; last_login_ip</td>
+            <td><span class="badge badge-p1">P1</span></td>
+            <td>Kolom ter-update setelah login sukses</td>
+        </tr>
+    </table>
+
+    <h2>7.2 FR-02: Manajemen Store</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Prioritas</th>
+            <th>Acceptance Criteria</th>
+        </tr>
+        <tr>
+            <td>FR-02.1</td>
+            <td>CRUD store</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>code unik, name wajib</td>
+        </tr>
+        <tr>
+            <td>FR-02.2</td>
+            <td>Soft delete store (is_active=false)</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Tidak bisa hapus jika ada transaksi</td>
+        </tr>
+        <tr>
+            <td>FR-02.3</td>
+            <td>Store manager dapat ditunjuk</td>
+            <td><span class="badge badge-p1">P1</span></td>
+            <td>Kolom manager_name terisi</td>
+        </tr>
+    </table>
+
+    <h2>7.3 FR-03: Manajemen User</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Prioritas</th>
+            <th>Acceptance Criteria</th>
+        </tr>
+        <tr>
+            <td>FR-03.1</td>
+            <td>CRUD user</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>username unik, email unik (jika diisi)</td>
+        </tr>
+        <tr>
+            <td>FR-03.2</td>
+            <td>Assign role</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Hanya SUPER_ADMIN bisa set SUPER_ADMIN</td>
+        </tr>
+        <tr>
+            <td>FR-03.3</td>
+            <td>Reset password</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Admin bisa reset password user di store-nya</td>
+        </tr>
+        <tr>
+            <td>FR-03.4</td>
+            <td>Nonaktifkan user</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>User nonaktif tidak bisa login</td>
+        </tr>
+        <tr>
+            <td>FR-03.5</td>
+            <td>Upload avatar</td>
+            <td><span class="badge badge-p1">P1</span></td>
+            <td>Format PNG/JPG, max 500KB</td>
+        </tr>
+    </table>
+
+    <h2>7.4 FR-04: Master Item</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Prioritas</th>
+            <th>Acceptance Criteria</th>
+        </tr>
+        <tr>
+            <td>FR-04.1</td>
+            <td>CRUD item</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>code unik, name wajib</td>
+        </tr>
+        <tr>
+            <td>FR-04.2</td>
+            <td>Satuan via unit_id</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>FK ke units; default ML tidak lagi dipaksa</td>
+        </tr>
+        <tr>
+            <td>FR-04.3</td>
+            <td>Barcode opsional</td>
+            <td><span class="badge badge-p1">P1</span></td>
+            <td>barcode unik jika diisi; bisa scan di POS</td>
+        </tr>
+        <tr>
+            <td>FR-04.4</td>
+            <td>Konversi satuan</td>
+            <td><span class="badge badge-p1">P1</span></td>
+            <td>unit_conversions mendukung LTR→ML, KG→GR, dll.</td>
+        </tr>
+        <tr>
+            <td>FR-04.5</td>
+            <td>Item aktif/nonaktif</td>
+            <td><span class="badge badge-p0">P0</span></td>
+            <td>Item nonaktif tidak muncul di POS</td>
+        </tr>
+    </table>
+
+    <h2>7.5 FR-05 s.d. FR-18 (Ringkasan)</h2>
+    <table>
+        <tr>
+            <th>Modul</th>
+            <th>Requirement Kunci</th>
+            <th>Prioritas</th>
+        </tr>
+        <tr>
+            <td>FR-05: Harga &amp; Stok per Store</td>
+            <td>Set harga beli/jual per store, stok awal, min stok, rekonsiliasi ledger</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-06: Vendor</td>
+            <td>CRUD vendor per store, aktif/nonaktif</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-07: Customer</td>
+            <td>CRUD customer per store, aktif/nonaktif</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-08: Purchase Order</td>
+            <td>DRAFT → CONFIRMED → RECEIVED; total = sum items</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-09: Purchase Invoice</td>
+            <td>Posting menghasilkan AP + item_ledgers + GL</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-10: Vendor Payment</td>
+            <td>Alokasi ke PI, update status, posting GL</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-11: Sales Order</td>
+            <td>POS &lt; 3 detik, CASH/QRIS/CREDIT, cetak struk, void</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-12: Customer Payment</td>
+            <td>Alokasi ke SO kredit, posting GL</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-13: Item Journal</td>
+            <td>Opname, adjustment +/-, alasan, posting GL</td>
+            <td><span class="badge badge-p1">P1</span></td>
+        </tr>
+        <tr>
+            <td>FR-14: Chart of Accounts</td>
+            <td>Seed CoA standar, CRUD, hierarki</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-15: General Ledger</td>
+            <td>Double-entry balance, trial balance</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-16: Laporan</td>
+            <td>Laba-rugi, aging AR/AP, kartu stok, stok kritis, penjualan per produk/kasir</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+        <tr>
+            <td>FR-17: App Settings</td>
+            <td>Login page, sidebar, favicon, general app</td>
+            <td><span class="badge badge-p1">P1</span></td>
+        </tr>
+        <tr>
+            <td>FR-18: Sequence Generator</td>
+            <td>Auto-generate nomor dokumen thread-safe</td>
+            <td><span class="badge badge-p0">P0</span></td>
+        </tr>
+    </table>
+
+    <!-- ============ 8. NFR ============ -->
+    <h1 id="sec8">8. Non-Functional Requirements</h1>
+
+    <h2>8.1 Performance</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>NFR-P1</td>
+            <td>Response time POS</td>
+            <td>&lt; 3 detik (p95)</td>
+        </tr>
+        <tr>
+            <td>NFR-P2</td>
+            <td>Response time laporan</td>
+            <td>&lt; 5 detik (p95)</td>
+        </tr>
+        <tr>
+            <td>NFR-P3</td>
+            <td>Throughput</td>
+            <td>≥ 50 transaksi/detik</td>
+        </tr>
+        <tr>
+            <td>NFR-P4</td>
+            <td>Concurrent users</td>
+            <td>≥ 500 user aktif</td>
+        </tr>
+        <tr>
+            <td>NFR-P5</td>
+            <td>Database query</td>
+            <td>&lt; 100ms (p95)</td>
+        </tr>
+    </table>
+
+    <h2>8.2 Scalability</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>NFR-S1</td>
+            <td>Horizontal scaling app</td>
+            <td>≥ 3 instance di belakang Nginx</td>
+        </tr>
+        <tr>
+            <td>NFR-S2</td>
+            <td>Multi-cabang</td>
+            <td>≥ 50 cabang</td>
+        </tr>
+        <tr>
+            <td>NFR-S3</td>
+            <td>Data retention</td>
+            <td>≥ 5 tahun transaksi</td>
+        </tr>
+        <tr>
+            <td>NFR-S4</td>
+            <td>Session stateless</td>
+            <td>Spring Session di Redis, tanpa sticky session</td>
+        </tr>
+    </table>
+
+    <h2>8.3 Availability &amp; Reliability</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>NFR-A1</td>
+            <td>Uptime</td>
+            <td>≥ 99.5% (di luar maintenance)</td>
+        </tr>
+        <tr>
+            <td>NFR-A2</td>
+            <td>RTO</td>
+            <td>≤ 1 jam</td>
+        </tr>
+        <tr>
+            <td>NFR-A3</td>
+            <td>RPO</td>
+            <td>≤ 15 menit</td>
+        </tr>
+        <tr>
+            <td>NFR-A4</td>
+            <td>Backup database</td>
+            <td>Harian, retensi 30 hari</td>
+        </tr>
+        <tr>
+            <td>NFR-A5</td>
+            <td>Backup Redis</td>
+            <td>AOF, retensi 7 hari</td>
+        </tr>
+    </table>
+
+    <h2>8.4 Security</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>NFR-SEC1</td>
+            <td>Password hashing</td>
+            <td>BCrypt strength ≥ 10</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC2</td>
+            <td>Session encryption</td>
+            <td>HTTPS only, secure cookie</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC3</td>
+            <td>SQL injection</td>
+            <td>Prepared statement / JPA</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC4</td>
+            <td>XSS protection</td>
+            <td>Input sanitization, CSP header</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC5</td>
+            <td>CSRF protection</td>
+            <td>Spring Security CSRF token</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC6</td>
+            <td>Rate limiting</td>
+            <td>≥ 100 req/menit per user</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC7</td>
+            <td>Audit log</td>
+            <td>Semua aksi CRUD tercatat</td>
+        </tr>
+        <tr>
+            <td>NFR-SEC8</td>
+            <td>Data at rest</td>
+            <td>Enkripsi Redis &amp; backup</td>
+        </tr>
+    </table>
+
+    <h2>8.5 Usability</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>NFR-U1</td>
+            <td>Waktu training kasir</td>
+            <td>≤ 2 jam</td>
+        </tr>
+        <tr>
+            <td>NFR-U2</td>
+            <td>Klik maksimal POS</td>
+            <td>≤ 5 klik per transaksi</td>
+        </tr>
+        <tr>
+            <td>NFR-U3</td>
+            <td>Responsive</td>
+            <td>Desktop, tablet, mobile browser</td>
+        </tr>
+        <tr>
+            <td>NFR-U4</td>
+            <td>Bahasa</td>
+            <td>Bahasa Indonesia</td>
+        </tr>
+        <tr>
+            <td>NFR-U5</td>
+            <td>Accessibility</td>
+            <td>WCAG 2.1 level AA</td>
+        </tr>
+    </table>
+
+    <h2>8.6 Maintainability &amp; Compatibility</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>NFR-M1</td>
+            <td>Code coverage</td>
+            <td>≥ 70%</td>
+        </tr>
+        <tr>
+            <td>NFR-M2</td>
+            <td>Dokumentasi API</td>
+            <td>OpenAPI 3.0 (Swagger)</td>
+        </tr>
+        <tr>
+            <td>NFR-M3</td>
+            <td>Migrasi DB</td>
+            <td>Flyway versioned</td>
+        </tr>
+        <tr>
+            <td>NFR-C1</td>
+            <td>Browser</td>
+            <td>Chrome, Edge, Firefox (2 versi terakhir)</td>
+        </tr>
+        <tr>
+            <td>NFR-C2</td>
+            <td>Database</td>
+            <td>PostgreSQL 14+</td>
+        </tr>
+        <tr>
+            <td>NFR-C3</td>
+            <td>Java</td>
+            <td>OpenJDK 17 LTS</td>
+        </tr>
+        <tr>
+            <td>NFR-C4</td>
+            <td>Spring Boot</td>
+            <td>2.7.x</td>
+        </tr>
+        <tr>
+            <td>NFR-C5</td>
+            <td>Redis</td>
+            <td>7.x</td>
+        </tr>
+    </table>
+
+    <!-- ============ 9. ARCHITECTURE ============ -->
+    <h1 id="sec9">9. System Architecture</h1>
+
+    <h2>9.1 High-Level Architecture</h2>
+    <pre><code>┌─────────────────────────────────────────────────────────────┐
+│                        CLIENT LAYER                          │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
+│  │ Web Browser  │  │ Tablet POS   │  │ Mobile Web   │      │
+│  └──────────────┘  └──────────────┘  └──────────────┘      │
+└─────────────────────────────────────────────────────────────┘
+                            │ HTTPS
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    NGINX (Load Balancer)                     │
+│  Strategi: round-robin / least_conn / ip_hash / hash        │
+│  Tanpa sticky session (Spring Session di Redis)             │
+└─────────────────────────────────────────────────────────────┘
+              │                    │                    │
+              ▼                    ▼                    ▼
+      ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+      │   app0       │     │   app1       │     │   appN       │
+      │ Spring Boot  │     │ Spring Boot  │     │ Spring Boot  │
+      │  :8080       │     │  :8080       │     │  :8080       │
+      └──────────────┘     └──────────────┘     └──────────────┘
+              │                    │                    │
+              └────────────────────┼────────────────────┘
+                                   │
+              ┌────────────────────┼────────────────────┐
+              ▼                    ▼                    ▼
+      ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+      │  PostgreSQL  │     │    Redis     │     │  File Store  │
+      │  :5432       │     │    :6379     │     │  (volume)    │
+      └──────────────┘     └──────────────┘     └──────────────┘</code></pre>
+
+    <h2>9.2 Technology Stack</h2>
+    <table>
+        <tr>
+            <th>Layer</th>
+            <th>Teknologi</th>
+            <th>Versi</th>
+        </tr>
+        <tr>
+            <td><b>Frontend</b></td>
+            <td>Thymeleaf + Bootstrap 5</td>
+            <td>Spring Boot default</td>
+        </tr>
+        <tr>
+            <td><b>Backend</b></td>
+            <td>Spring Boot, Spring Security, Spring Data JPA</td>
+            <td>2.7.x</td>
+        </tr>
+        <tr>
+            <td><b>Session</b></td>
+            <td>Spring Session + Redis</td>
+            <td>2.7.x</td>
+        </tr>
+        <tr>
+            <td><b>Database</b></td>
+            <td>PostgreSQL</td>
+            <td>14+</td>
+        </tr>
+        <tr>
+            <td><b>Cache/Session</b></td>
+            <td>Redis</td>
+            <td>7.x</td>
+        </tr>
+        <tr>
+            <td><b>Migration</b></td>
+            <td>Flyway</td>
+            <td>9.x</td>
+        </tr>
+        <tr>
+            <td><b>Build</b></td>
+            <td>Maven</td>
+            <td>3.8+</td>
+        </tr>
+        <tr>
+            <td><b>Runtime</b></td>
+            <td>OpenJDK</td>
+            <td>17 LTS</td>
+        </tr>
+        <tr>
+            <td><b>Container</b></td>
+            <td>Docker, Docker Compose</td>
+            <td>24.x</td>
+        </tr>
+        <tr>
+            <td><b>Load Balancer</b></td>
+            <td>Nginx</td>
+            <td>1.24+</td>
+        </tr>
+        <tr>
+            <td><b>Monitoring</b></td>
+            <td>Spring Actuator + Prometheus</td>
+            <td>-</td>
+        </tr>
+    </table>
+
+    <h2>9.3 Deployment Architecture (Docker Compose)</h2>
+    <p>Service: <code>db</code> (PostgreSQL), <code>redis</code>, <code>app0</code>, <code>app1</code>,
+        <code>nginx</code> (opsional). Semua di network <code>daedm</code> (bridge). <code>app0</code> &amp;
+        <code>app1</code> bergantung pada <code>db</code> dan <code>redis</code> dengan
+        <code>condition: service_healthy</code>.</p>
+
+    <h2>9.4 Architecture Decisions</h2>
+    <table>
+        <tr>
+            <th>Keputusan</th>
+            <th>Alasan</th>
+        </tr>
+        <tr>
+            <td><b>Spring Session di Redis</b></td>
+            <td>Mendukung semua strategi Nginx tanpa sticky session</td>
+        </tr>
+        <tr>
+            <td><b>Flyway</b></td>
+            <td>Migrasi versioned, reproducible</td>
+        </tr>
+        <tr>
+            <td><b>JWT untuk API</b></td>
+            <td>Stateless untuk mobile/API client di masa depan</td>
+        </tr>
+        <tr>
+            <td><b>Redis AOF</b></td>
+            <td>Durabilitas session antar restart</td>
+        </tr>
+        <tr>
+            <td><b>Nginx least_conn</b></td>
+            <td>Distribusi optimal untuk request durasi bervariasi</td>
+        </tr>
+    </table>
+
+    <!-- ============ 10. DATA MODEL ============ -->
+    <h1 id="sec10">10. Data Model</h1>
+
+    <h2>10.1 Entitas Utama</h2>
+    <table>
+        <tr>
+            <th>Tabel</th>
+            <th>Deskripsi</th>
+            <th>Relasi Kunci</th>
+        </tr>
+        <tr>
+            <td>stores</td>
+            <td>Cabang grosir</td>
+            <td>1:N users, vendors, customers</td>
+        </tr>
+        <tr>
+            <td>users</td>
+            <td>Pengguna sistem</td>
+            <td>N:1 stores</td>
+        </tr>
+        <tr>
+            <td>items</td>
+            <td>Master barang</td>
+            <td>N:1 units</td>
+        </tr>
+        <tr>
+            <td>units</td>
+            <td>Satuan (PCS, BOX, KG, ML)</td>
+            <td>1:N items, unit_conversions</td>
+        </tr>
+        <tr>
+            <td>unit_conversions</td>
+            <td>Konversi antar satuan</td>
+            <td>N:1 units (from &amp; to)</td>
+        </tr>
+        <tr>
+            <td>item_store_prices</td>
+            <td>Harga &amp; stok per cabang</td>
+            <td>N:1 items, stores</td>
+        </tr>
+        <tr>
+            <td>vendors</td>
+            <td>Supplier per cabang</td>
+            <td>N:1 stores</td>
+        </tr>
+        <tr>
+            <td>customers</td>
+            <td>Pelanggan per cabang</td>
+            <td>N:1 stores</td>
+        </tr>
+        <tr>
+            <td>purchase_orders</td>
+            <td>PO ke vendor</td>
+            <td>N:1 stores, vendors</td>
+        </tr>
+        <tr>
+            <td>purchase_order_items</td>
+            <td>Detail PO</td>
+            <td>N:1 purchase_orders, items</td>
+        </tr>
+        <tr>
+            <td>purchase_invoices</td>
+            <td>Invoice vendor</td>
+            <td>N:1 stores, vendors, purchase_orders</td>
+        </tr>
+        <tr>
+            <td>purchase_invoice_items</td>
+            <td>Detail PI</td>
+            <td>N:1 purchase_invoices, items</td>
+        </tr>
+        <tr>
+            <td>vendor_payments</td>
+            <td>Pembayaran AP</td>
+            <td>N:1 stores, vendors, purchase_invoices</td>
+        </tr>
+        <tr>
+            <td>vendor_ledgers</td>
+            <td>Riwayat AP</td>
+            <td>N:1 stores, vendors</td>
+        </tr>
+        <tr>
+            <td>sales_orders</td>
+            <td>Transaksi POS</td>
+            <td>N:1 stores, customers</td>
+        </tr>
+        <tr>
+            <td>sales_order_items</td>
+            <td>Detail SO</td>
+            <td>N:1 sales_orders, items</td>
+        </tr>
+        <tr>
+            <td>customer_payments</td>
+            <td>Pembayaran AR</td>
+            <td>N:1 stores, customers, sales_orders</td>
+        </tr>
+        <tr>
+            <td>customer_ledgers</td>
+            <td>Riwayat AR</td>
+            <td>N:1 stores, customers</td>
+        </tr>
+        <tr>
+            <td>item_journals</td>
+            <td>Opname/adjustment</td>
+            <td>N:1 stores</td>
+        </tr>
+        <tr>
+            <td>item_journal_items</td>
+            <td>Detail journal</td>
+            <td>N:1 item_journals, items</td>
+        </tr>
+        <tr>
+            <td>item_ledgers</td>
+            <td>Pergerakan stok</td>
+            <td>N:1 stores, items</td>
+        </tr>
+        <tr>
+            <td>chart_of_accounts</td>
+            <td>Master CoA</td>
+            <td>Hierarki parent_id</td>
+        </tr>
+        <tr>
+            <td>general_ledgers</td>
+            <td>Jurnal double-entry</td>
+            <td>N:1 stores, chart_of_accounts</td>
+        </tr>
+        <tr>
+            <td>sequences</td>
+            <td>Generator nomor dokumen</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>app_settings</td>
+            <td>Konfigurasi aplikasi</td>
+            <td>-</td>
+        </tr>
+    </table>
+
+    <h2>10.2 Konvensi</h2>
+    <ul>
+        <li><b>PK</b>: BIGSERIAL (auto-increment)</li>
+        <li><b>Timestamp</b>: created_at, updated_at (default CURRENT_TIMESTAMP)</li>
+        <li><b>Soft delete</b>: is_active boolean (bukan hard delete)</li>
+        <li><b>Nominal uang</b>: NUMERIC(15,2)</li>
+        <li><b>Kuantitas</b>: NUMERIC(15,3) (mendukung pecahan)</li>
+        <li><b>Store isolation</b>: setiap tabel transaksi punya store_id NOT NULL</li>
+        <li><b>Audit</b>: created_by, updated_by (VARCHAR) di tabel yang relevan</li>
+    </ul>
+
+    <h2>10.3 Constraint Penting</h2>
+    <ul>
+        <li><code>chk_stock_non_negative</code>: stock_qty_ml &gt;= 0</li>
+        <li><code>uq_item_store</code>: (item_id, store_id) unik</li>
+        <li><code>uq_vendor_store_code</code>: (store_id, code) unik</li>
+        <li><code>uq_customer_store_code</code>: (store_id, code) unik</li>
+        <li><code>uq_pi_store_no</code>: (store_id, invoice_no) unik</li>
+        <li><code>uq_so_store_no</code>: (store_id, order_no) unik</li>
+    </ul>
+
+    <!-- ============ 11. USER STORIES ============ -->
+    <h1 id="sec11">11. User Stories</h1>
+
+    <h2>11.1 Epic: POS (Sales Order)</h2>
+
+    <h3>US-01: Transaksi Tunai</h3>
+    <blockquote>Sebagai <b>kasir</b>, saya ingin <b>memproses transaksi tunai dengan cepat</b> agar <b>antrean pelanggan
+            tidak panjang</b>.</blockquote>
+    <p><b>Acceptance Criteria:</b></p>
+    <ul>
+        <li>Given kasir login, When input item via barcode, Then item otomatis masuk keranjang</li>
+        <li>Given total Rp 500.000, When pelanggan bayar Rp 600.000, Then kembalian Rp 100.000 ditampilkan</li>
+        <li>Given transaksi selesai, Then struk tercetak dan stok berkurang</li>
+        <li>Response time &lt; 3 detik</li>
+    </ul>
+
+    <h3>US-02: Transaksi QRIS</h3>
+    <blockquote>Sebagai <b>kasir</b>, saya ingin <b>menerima pembayaran QRIS</b> agar <b>pelanggan tidak perlu bawa uang
+            tunai</b>.</blockquote>
+    <ul>
+        <li>Given metode QRIS dipilih, Then QR code ditampilkan</li>
+        <li>Given pembayaran dikonfirmasi manual oleh kasir, Then transaksi sukses</li>
+    </ul>
+
+    <h3>US-03: Transaksi Kredit</h3>
+    <blockquote>Sebagai <b>kasir</b>, saya ingin <b>mencatat penjualan kredit ke pelanggan langganan</b> agar <b>piutang
+            tercatat otomatis</b>.</blockquote>
+    <ul>
+        <li>Given customer dipilih, When metode CREDIT, Then customer_ledgers +AR dibuat</li>
+        <li>Given SO kredit, Then muncul di laporan Aging AR</li>
+    </ul>
+
+    <h2>11.2 Epic: Pembelian</h2>
+    <h3>US-04: Buat PO</h3>
+    <blockquote>Sebagai <b>admin cabang</b>, saya ingin <b>membuat PO ke vendor</b> agar <b>stok dapat diisi ulang</b>.
+    </blockquote>
+
+    <h3>US-05: Terima Barang</h3>
+    <blockquote>Sebagai <b>staff gudang</b>, saya ingin <b>mencatat penerimaan barang dari PO</b> agar <b>stok bertambah
+            otomatis</b>.</blockquote>
+
+    <h2>11.3 Epic: Laporan</h2>
+    <h3>US-06: Laba-Rugi per Cabang</h3>
+    <blockquote>Sebagai <b>Super Admin</b>, saya ingin <b>melihat laba-rugi tiap cabang</b> agar <b>tahu cabang mana
+            yang perlu perhatian</b>.</blockquote>
+
+    <h3>US-07: Aging Piutang</h3>
+    <blockquote>Sebagai <b>admin cabang</b>, saya ingin <b>melihat piutang jatuh tempo</b> agar <b>bisa menagih tepat
+            waktu</b>.</blockquote>
+
+    <h2>11.4 Epic: Multi-Cabang</h2>
+    <h3>US-08: Isolasi Data</h3>
+    <blockquote>Sebagai <b>admin cabang Depok</b>, saya ingin <b>hanya melihat data cabang Depok</b> agar <b>tidak
+            tercampur dengan cabang lain</b>.</blockquote>
+
+    <h3>US-09: Konsolidasi</h3>
+    <blockquote>Sebagai <b>Super Admin</b>, saya ingin <b>melihat data semua cabang</b> agar <b>bisa memantau seluruh
+            bisnis</b>.</blockquote>
+
+    <!-- ============ 12. API ============ -->
+    <h1 id="sec12">12. API Design</h1>
+
+    <h2>12.1 Base URL</h2>
+    <pre><code>https://api.simplypos.id/api/v1</code></pre>
+
+    <h2>12.2 Endpoint Utama</h2>
+    <table>
+        <tr>
+            <th>Method</th>
+            <th>Path</th>
+            <th>Deskripsi</th>
+            <th>Role</th>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/login</td>
+            <td>Login</td>
+            <td>Public</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/logout</td>
+            <td>Logout</td>
+            <td>All</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/stores</td>
+            <td>List store</td>
+            <td>SUPER_ADMIN</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/stores</td>
+            <td>Create store</td>
+            <td>SUPER_ADMIN</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/users</td>
+            <td>List user</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/users</td>
+            <td>Create user</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/items</td>
+            <td>List item</td>
+            <td>All</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/items</td>
+            <td>Create item</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/item-store-prices</td>
+            <td>Harga &amp; stok</td>
+            <td>All</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/purchase-orders</td>
+            <td>Create PO</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/purchase-orders/{id}/confirm</td>
+            <td>Confirm PO</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/purchase-orders/{id}/receive</td>
+            <td>Receive PO</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/purchase-invoices</td>
+            <td>Create PI</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/purchase-invoices/{id}/post</td>
+            <td>Post PI</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/sales-orders</td>
+            <td>Create SO</td>
+            <td>CASHIER+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/sales-orders/{id}/void</td>
+            <td>Void SO</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/customer-payments</td>
+            <td>Create payment</td>
+            <td>CASHIER+</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/reports/profit-loss</td>
+            <td>Laba-rugi</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/reports/aging-ar</td>
+            <td>Aging AR</td>
+            <td>ADMIN+</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/reports/stock-card</td>
+            <td>Kartu stok</td>
+            <td>All</td>
+        </tr>
+    </table>
+
+    <h2>12.3 Response Format</h2>
+    <pre><code>{
+  "success": true,
+  "data": { ... },
+  "message": "OK",
+  "timestamp": "2026-12-08T14:00:00Z"
+}</code></pre>
+
+    <h2>12.4 Error Format</h2>
+    <pre><code>{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Field 'name' is required",
+    "details": [ ... ]
+  },
+  "timestamp": "2026-12-08T14:00:00Z"
+}</code></pre>
+
+    <!-- ============ 13. SECURITY ============ -->
+    <h1 id="sec13">13. Security Requirements</h1>
+
+    <h2>13.1 Authentication</h2>
+    <ul>
+        <li>JWT untuk API, Session (Redis) untuk web</li>
+        <li>Token expiry: 24 jam (web), 1 jam (API)</li>
+        <li>Refresh token: 7 hari</li>
+    </ul>
+
+    <h2>13.2 Authorization</h2>
+    <ul>
+        <li>Role-based (SUPER_ADMIN, ADMIN, CASHIER, STAFF)</li>
+        <li>Store-level isolation (kecuali SUPER_ADMIN)</li>
+        <li>Method-level <code>@PreAuthorize</code></li>
+    </ul>
+
+    <h2>13.3 Data Protection</h2>
+    <ul>
+        <li>Password: BCrypt strength ≥ 10</li>
+        <li>Data sensitif di Redis: enkripsi at-rest</li>
+        <li>HTTPS wajib di production</li>
+        <li>Cookie: Secure, HttpOnly, SameSite=Lax</li>
+    </ul>
+
+    <h2>13.4 Audit Trail</h2>
+    <p>Setiap aksi CRUD mencatat: <code>user_id</code>, <code>action</code>, <code>entity</code>,
+        <code>entity_id</code>, <code>old_value</code>, <code>new_value</code>, <code>timestamp</code>,
+        <code>ip_address</code>.</p>
+
+    <h2>13.5 Compliance</h2>
+    <ul>
+        <li><b>UU PDP</b> (UU No. 27/2022): data pribadi pelanggan dilindungi</li>
+        <li><b>PSAK</b>: laporan keuangan sesuai standar akuntansi Indonesia</li>
+    </ul>
+
+    <!-- ============ 14. DEPLOYMENT ============ -->
+    <h1 id="sec14">14. Deployment &amp; Operations</h1>
+
+    <h2>14.1 Environment</h2>
+    <table>
+        <tr>
+            <th>Environment</th>
+            <th>Purpose</th>
+            <th>Data</th>
+        </tr>
+        <tr>
+            <td><b>Development</b></td>
+            <td>Local dev</td>
+            <td>Dummy</td>
+        </tr>
+        <tr>
+            <td><b>Staging</b></td>
+            <td>UAT</td>
+            <td>Mirror production (anonymized)</td>
+        </tr>
+        <tr>
+            <td><b>Production</b></td>
+            <td>Live</td>
+            <td>Real</td>
+        </tr>
+    </table>
+
+    <h2>14.2 Docker Compose (Production)</h2>
+    <pre><code>services:
+  db:       postgres:14
+  redis:    redis:7-alpine
+  app0:     spring-boot:latest
+  app1:     spring-boot:latest
+  nginx:    nginx:1.24-alpine  # load balancer</code></pre>
+
+    <h2>14.3 Monitoring</h2>
+    <ul>
+        <li><b>Metrics</b>: Spring Actuator /actuator/prometheus</li>
+        <li><b>Logs</b>: JSON structured, dikirim ke ELK/Loki</li>
+        <li><b>Alert</b>: Prometheus Alertmanager (CPU &gt; 80%, error rate &gt; 1%)</li>
+        <li><b>Uptime</b>: UptimeRobot / Pingdom</li>
+    </ul>
+
+    <h2>14.4 Backup</h2>
+    <table>
+        <tr>
+            <th>Data</th>
+            <th>Frekuensi</th>
+            <th>Retensi</th>
+            <th>Metode</th>
+        </tr>
+        <tr>
+            <td>PostgreSQL</td>
+            <td>Harian</td>
+            <td>30 hari</td>
+            <td>pg_dump + S3</td>
+        </tr>
+        <tr>
+            <td>Redis</td>
+            <td>AOF everysec</td>
+            <td>7 hari</td>
+            <td>Volume snapshot</td>
+        </tr>
+        <tr>
+            <td>File upload</td>
+            <td>Harian</td>
+            <td>30 hari</td>
+            <td>rsync/S3</td>
+        </tr>
+    </table>
+
+    <h2>14.5 Disaster Recovery</h2>
+    <ul>
+        <li><b>RTO</b>: 1 jam</li>
+        <li><b>RPO</b>: 15 menit</li>
+        <li><b>Runbook</b>: tersedia di /docs/runbook.md</li>
+        <li><b>DR Drill</b>: setiap 6 bulan</li>
+    </ul>
+
+    <!-- ============ 15. METRICS ============ -->
+    <h1 id="sec15">15. Metrics &amp; KPIs</h1>
+
+    <h2>15.1 Product Metrics</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Target</th>
+            <th>Cara Ukur</th>
+        </tr>
+        <tr>
+            <td>Daily Active Users (DAU)</td>
+            <td>≥ 80% user terdaftar</td>
+            <td>Analytics</td>
+        </tr>
+        <tr>
+            <td>Transaksi per hari</td>
+            <td>≥ 100 per cabang</td>
+            <td>DB query</td>
+        </tr>
+        <tr>
+            <td>Waktu transaksi POS</td>
+            <td>&lt; 3 detik</td>
+            <td>APM</td>
+        </tr>
+        <tr>
+            <td>Error rate</td>
+            <td>&lt; 1%</td>
+            <td>Log aggregation</td>
+        </tr>
+        <tr>
+            <td>Uptime</td>
+            <td>≥ 99.5%</td>
+            <td>Uptime monitor</td>
+        </tr>
+    </table>
+
+    <h2>15.2 Business Metrics</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Target</th>
+            <th>Cara Ukur</th>
+        </tr>
+        <tr>
+            <td>Selisih stok</td>
+            <td>&lt; 2%</td>
+            <td>Opname vs sistem</td>
+        </tr>
+        <tr>
+            <td>Aging AR &gt; 60 hari</td>
+            <td>&lt; 5%</td>
+            <td>Laporan AR</td>
+        </tr>
+        <tr>
+            <td>Waktu tutup buku</td>
+            <td>&lt; 15 menit</td>
+            <td>Log activity</td>
+        </tr>
+        <tr>
+            <td>Kepuasan user</td>
+            <td>≥ 4.5/5</td>
+            <td>Survey</td>
+        </tr>
+    </table>
+
+    <h2>15.3 Technical Metrics</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Target</th>
+        </tr>
+        <tr>
+            <td>p95 response time API</td>
+            <td>&lt; 500ms</td>
+        </tr>
+        <tr>
+            <td>p95 response time POS</td>
+            <td>&lt; 3s</td>
+        </tr>
+        <tr>
+            <td>DB query p95</td>
+            <td>&lt; 100ms</td>
+        </tr>
+        <tr>
+            <td>Cache hit ratio</td>
+            <td>&gt; 80%</td>
+        </tr>
+        <tr>
+            <td>Test coverage</td>
+            <td>≥ 70%</td>
+        </tr>
+    </table>
+
+    <!-- ============ 16. RISKS ============ -->
+    <h1 id="sec16">16. Risks &amp; Mitigations</h1>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Risiko</th>
+            <th>Dampak</th>
+            <th>Probabilitas</th>
+            <th>Mitigasi</th>
+        </tr>
+        <tr>
+            <td>R-1</td>
+            <td>Migrasi data dari sistem lama gagal</td>
+            <td>Tinggi</td>
+            <td>Sedang</td>
+            <td>Dry-run 3x, validasi, rollback plan</td>
+        </tr>
+        <tr>
+            <td>R-2</td>
+            <td>User resisten terhadap perubahan</td>
+            <td>Sedang</td>
+            <td>Tinggi</td>
+            <td>Training, champion user, feedback loop</td>
+        </tr>
+        <tr>
+            <td>R-3</td>
+            <td>Performance tidak memenuhi target</td>
+            <td>Tinggi</td>
+            <td>Sedang</td>
+            <td>Load test sebelum rilis, profiling</td>
+        </tr>
+        <tr>
+            <td>R-4</td>
+            <td>Celah keamanan</td>
+            <td>Tinggi</td>
+            <td>Rendah</td>
+            <td>Penetration test, code review, SAST</td>
+        </tr>
+        <tr>
+            <td>R-5</td>
+            <td>Redis down → session hilang</td>
+            <td>Tinggi</td>
+            <td>Rendah</td>
+            <td>Redis Sentinel/Cluster, monitoring</td>
+        </tr>
+        <tr>
+            <td>R-6</td>
+            <td>Bug akuntansi (jurnal tidak balance)</td>
+            <td>Tinggi</td>
+            <td>Sedang</td>
+            <td>Unit test GL, validasi double-entry</td>
+        </tr>
+        <tr>
+            <td>R-7</td>
+            <td>Scope creep</td>
+            <td>Sedang</td>
+            <td>Tinggi</td>
+            <td>Change control board, frozen scope v1.0</td>
+        </tr>
+        <tr>
+            <td>R-8</td>
+            <td>Keterlambatan integrasi QRIS</td>
+            <td>Sedang</td>
+            <td>Sedang</td>
+            <td>Mock QRIS untuk development, parallel track</td>
+        </tr>
+        <tr>
+            <td>R-9</td>
+            <td>Data loss (backup gagal)</td>
+            <td>Tinggi</td>
+            <td>Rendah</td>
+            <td>Verifikasi backup harian, DR drill</td>
+        </tr>
+        <tr>
+            <td>R-10</td>
+            <td>Ketergantungan vendor tunggal</td>
+            <td>Sedang</td>
+            <td>Sedang</td>
+            <td>Multi-vendor strategy, abstraction layer</td>
+        </tr>
+    </table>
+
+    <!-- ============ 17. TIMELINE ============ -->
+    <h1 id="sec17">17. Timeline &amp; Milestones</h1>
+
+    <table>
+        <tr>
+            <th>Fase</th>
+            <th>Durasi</th>
+            <th>Deliverable</th>
+            <th>Target Selesai</th>
+        </tr>
+        <tr>
+            <td><b>Discovery &amp; Design</b></td>
+            <td>4 minggu</td>
+            <td>PRD final, wireframe, ERD</td>
+            <td>2026-12-31</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 1: Foundation</b></td>
+            <td>3 minggu</td>
+            <td>Auth, store, user, item, unit</td>
+            <td>2027-01-21</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 2: Master Data</b></td>
+            <td>3 minggu</td>
+            <td>Vendor, customer, item_store_prices</td>
+            <td>2027-02-11</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 3: Purchasing</b></td>
+            <td>4 minggu</td>
+            <td>PO, PI, vendor payment, AP</td>
+            <td>2027-03-11</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 4: Sales</b></td>
+            <td>4 minggu</td>
+            <td>SO, customer payment, AR, POS UI</td>
+            <td>2027-04-08</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 5: Inventory &amp; GL</b></td>
+            <td>4 minggu</td>
+            <td>Item journal, item ledger, GL</td>
+            <td>2027-05-06</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 6: Reporting</b></td>
+            <td>3 minggu</td>
+            <td>Laba-rugi, aging, kartu stok</td>
+            <td>2027-05-27</td>
+        </tr>
+        <tr>
+            <td><b>Sprint 7: Hardening</b></td>
+            <td>2 minggu</td>
+            <td>Performance test, security, UAT</td>
+            <td>2027-06-10</td>
+        </tr>
+        <tr>
+            <td><b>Go-Live</b></td>
+            <td>1 minggu</td>
+            <td>Deploy production, training</td>
+            <td>2027-06-17</td>
+        </tr>
+    </table>
+
+    <h2>17.1 Critical Path</h2>
+    <pre><code>Discovery → Sprint 1 → Sprint 2 → Sprint 3 → Sprint 4 → Sprint 5 → Sprint 6 → Sprint 7 → Go-Live</code></pre>
+
+    <h2>17.2 Buffer</h2>
+    <ul>
+        <li><b>Sprint buffer</b>: 20% per sprint</li>
+        <li><b>Project buffer</b>: 2 minggu sebelum go-live</li>
+    </ul>
+
+    <!-- ============ 18. APPENDIX ============ -->
+    <h1 id="sec18">18. Appendix</h1>
+
+    <h2>18.1 Glossary</h2>
+    <table>
+        <tr>
+            <th>Istilah</th>
+            <th>Definisi</th>
+        </tr>
+        <tr>
+            <td><b>PO</b></td>
+            <td>Purchase Order — pesanan pembelian ke vendor</td>
+        </tr>
+        <tr>
+            <td><b>PI</b></td>
+            <td>Purchase Invoice — invoice dari vendor</td>
+        </tr>
+        <tr>
+            <td><b>SO</b></td>
+            <td>Sales Order — transaksi penjualan</td>
+        </tr>
+        <tr>
+            <td><b>AR</b></td>
+            <td>Accounts Receivable — piutang pelanggan</td>
+        </tr>
+        <tr>
+            <td><b>AP</b></td>
+            <td>Accounts Payable — hutang ke vendor</td>
+        </tr>
+        <tr>
+            <td><b>CoA</b></td>
+            <td>Chart of Accounts — bagan akun</td>
+        </tr>
+        <tr>
+            <td><b>GL</b></td>
+            <td>General Ledger — buku besar</td>
+        </tr>
+        <tr>
+            <td><b>HPP</b></td>
+            <td>Harga Pokok Penjualan</td>
+        </tr>
+        <tr>
+            <td><b>PPN</b></td>
+            <td>Pajak Pertambahan Nilai</td>
+        </tr>
+        <tr>
+            <td><b>ML</b></td>
+            <td>Mililiter — satuan (warisan desain awal)</td>
+        </tr>
+        <tr>
+            <td><b>Opname</b></td>
+            <td>Penghitungan fisik stok</td>
+        </tr>
+    </table>
+
+    <h2>18.2 Referensi</h2>
+    <ul>
+        <li>Skema DB: <code>V1__initial_schema.sql</code> s.d. <code>V13__item_barcode.sql</code></li>
+        <li>Arsitektur: <code>docker-compose.yml</code> (Postgres + Redis + app0 + app1)</li>
+        <li>Spring Session: <code>application.yml</code> (<code>spring.session.store-type=redis</code>)</li>
+        <li>UU No. 27/2022 tentang Pelindungan Data Pribadi</li>
+        <li>PSAK 14 (Persediaan), PSAK 23 (Pendapatan)</li>
+    </ul>
+
+    <h2>18.3 Change Log</h2>
+    <table>
+        <tr>
+            <th>Versi</th>
+            <th>Perubahan</th>
+        </tr>
+        <tr>
+            <td>0.1</td>
+            <td>Draft awal</td>
+        </tr>
+        <tr>
+            <td>0.5</td>
+            <td>Tambah arsitektur, data model, NFR</td>
+        </tr>
+        <tr>
+            <td>1.0</td>
+            <td>Finalisasi, siap development</td>
+        </tr>
+    </table>
+
+    <h2>18.4 Kontak</h2>
+    <table>
+        <tr>
+            <th>Peran</th>
+            <th>Nama</th>
+            <th>Email</th>
+        </tr>
+        <tr>
+            <td>Product Manager</td>
+            <td>_____________</td>
+            <td>pm@simplypos.id</td>
+        </tr>
+        <tr>
+            <td>Tech Lead</td>
+            <td>_____________</td>
+            <td>tech@simplypos.id</td>
+        </tr>
+        <tr>
+            <td>QA Lead</td>
+            <td>_____________</td>
+            <td>qa@simplypos.id</td>
+        </tr>
+        <tr>
+            <td>Operations</td>
+            <td>_____________</td>
+            <td>ops@simplypos.id</td>
+        </tr>
+    </table>
+
+    <hr>
+    <p style="text-align: center; color: var(--text-muted); font-style: italic;">
+        <b>— Akhir Dokumen —</b><br>
+        <small>PRD Simply PoS 1.0 · v1.0 · 8 Desember 2026</small>
+    </p>
+
+</body>
+
+</html>
